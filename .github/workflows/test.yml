@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Unit & Integration Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - name: Audit dependencies
+        run: npm audit --workspaces
+      - name: Build shared package
+        run: npm run build --workspace=packages/shared
+      - name: Run server tests
+        run: npm test
+        working-directory: server
+      - name: Run web tests
+        run: npm run test --workspace=web
+      - name: Run contract tests
+        run: npm run test --workspace=packages/contracts
+      - name: Build full application (TypeScript + Vite)
+        run: npm run build
+      - name: Build Docker image
+        run: docker build -t underwing-core:ci .

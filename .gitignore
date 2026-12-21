@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+data/
+.playwright-cli/
+.DS_Store
+server/static/
+.worktrees/
+test-results/
+playwright-report/
