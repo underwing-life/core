@@ -40,7 +40,7 @@ Underwing Relay is not open yet, so plan around Vault or Packet Mirror for now. 
 
 ```bash
 git clone https://github.com/underwing-life/core.git
-cd underwing-core
+cd core
 
 # Generate secrets and write .env interactively
 ./setup.sh
@@ -55,12 +55,12 @@ Then open http://localhost:8000 in your browser. `start.sh` prints the address; 
 
 ```bash
 git clone https://github.com/underwing-life/core.git
-cd underwing-core
+cd core
 cp .env.example .env
 # Edit .env: set the two secrets (see "Configuration reference" below), and change
 # UNDERWING_DB_PATH and UNDERWING_DATA_DIR from /data (the path inside the container)
-# to absolute paths you can write to, for example /home/you/underwing-core/data/underwing.db
-# and /home/you/underwing-core/data
+# to absolute paths you can write to, for example /home/you/core/data/underwing.db
+# and /home/you/core/data
 npm install
 npm run build
 npm run db:migrate

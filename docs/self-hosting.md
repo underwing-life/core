@@ -17,7 +17,7 @@ Alternatively, run without Docker: Node.js 20+, SQLite.
 ```bash
 # 1. Clone the repository
 git clone https://github.com/underwing-life/core.git
-cd underwing-core
+cd core
 
 # 2. Run the interactive setup script to generate your .env
 ./setup.sh
